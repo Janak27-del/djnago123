@@ -1,0 +1,12 @@
+// .vscode/settings.json
+{
+  "emmet.includeLanguages": {
+    "django-html": "html"
+  },
+  "[html][django-html]": {
+    "editor.defaultFormatter": "monosans.djlint"
+  },
+  "djlint.showInstallError": false,
+  "python.languageServer": "Pylance",
+  "editor.fontSize": 24
+}
