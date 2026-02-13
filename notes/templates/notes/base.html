@@ -6,10 +6,8 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="#" method="post">
-        Title:
-        <input type="text">
-        <input name="submit" type="submit" value="submit">
-    </form>
+    {% include 'notes/partials/header.html' %}
+    {% block content %}
+    {% endblock content %}
 </body>
 </html>
