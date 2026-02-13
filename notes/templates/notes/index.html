@@ -1,13 +1,5 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="{% static 'notes/style.css' %}">
-</head>
-<body>
+{% extends 'notes/base.html' %}
+{% block content %}
     <h3>Notes List</h3>
     <table>
         <tr>
@@ -25,5 +17,4 @@
             </td>
         </tr>
     </table>
-</body>
-</html>
+{% endblock content %}    
