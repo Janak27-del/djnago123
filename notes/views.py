@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.contrib import messages
 from .models import Note
 from .forms import NoteForm
 
@@ -13,6 +14,7 @@ def add_note(request):
         form = NoteForm(request.POST)
         if form.is_valid():
             form.create(form.cleaned_data)
+            messages.success(request, 'Data added successfully')
             return redirect('notes:index')
     else:
         form = NoteForm()
