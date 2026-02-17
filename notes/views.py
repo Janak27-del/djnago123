@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from .models import Note
 from .forms import NoteForm
@@ -21,3 +21,9 @@ def add_note(request):
     return render(request, 'notes/add.html', {
         'form': form
     })
+    
+def delete_note(request, note_id):
+    note = get_object_or_404(Note, id=note_id)
+    note.delete()
+    messages.success(request, 'Data deleted successfully')
+    return redirect('notes:index')    

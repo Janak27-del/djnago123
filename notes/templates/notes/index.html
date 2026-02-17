@@ -13,7 +13,7 @@
             <td>{{ n.description }}</td>
             <td>
                 <a href="#">Edit</a>
-                <a href="#" onclick="return confirm('Are you sure to delete?')">Delete</a>
+                <a href="{% url 'notes:delete' n.id %}" onclick="return confirm('Are you sure to delete?')">Delete</a>
             </td>
         </tr>
         {% endfor %}
