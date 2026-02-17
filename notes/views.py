@@ -9,7 +9,10 @@ def index(request):
     })
 
 def add_note(request):
-    form = NoteForm()
+    if request.method == 'POST':
+        form = NoteForm(request.POST)
+    else:
+        form = NoteForm()
     return render(request, 'notes/add.html', {
         'form': form
     })
