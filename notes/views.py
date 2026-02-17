@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .models import Note
 from .forms import NoteForm
 
@@ -11,6 +11,9 @@ def index(request):
 def add_note(request):
     if request.method == 'POST':
         form = NoteForm(request.POST)
+        if form.is_valid():
+            form.create(form.cleaned_data)
+            return redirect('notes:index')
     else:
         form = NoteForm()
     return render(request, 'notes/add.html', {

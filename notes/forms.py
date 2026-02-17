@@ -7,4 +7,7 @@ class NoteForm(forms.ModelForm):
     
     class Meta:
         model = Note
-        fields = ['title', 'description']
+        fields = ('title', 'description')
+
+    def create(self, validated_data):
+        return Note.objects.create(**validated_data)
