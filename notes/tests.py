@@ -14,3 +14,6 @@ class NoteTestCase(TestCase):
             "description": "This is a test note."
             })
       self.assertEqual(res.status_code, 302)        
+      
+      reshome = self.client.get(res.url)
+      self.assertContains(reshome, "Hello")
